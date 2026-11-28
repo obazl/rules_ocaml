@@ -14,7 +14,7 @@ bzl_library(
         "impl*.bzl",
         "apis.bzl",
         "selection_proxy.bzl"
-    ]), # "x*bzl"]),
+    ], allow_empty = True), # "x*bzl"]),
     visibility = ["//visibility:public"],
     deps = [ # bzl_library deps
         "@bazel_skylib//lib:collections",
@@ -36,7 +36,7 @@ bzl_library(
 
 bzl_library(
     name = "ppx_rules",
-    srcs = glob(["ppx*.bzl", "impl*.bzl"]) + ["apis.bzl"],
+    srcs = glob(["ppx*.bzl", "impl*.bzl"], allow_empty = True) + ["apis.bzl"],
     visibility = ["//visibility:public"],
     deps = [
         "@bazel_skylib//lib:collections",
