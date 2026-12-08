@@ -1,5 +1,6 @@
 config_setting(
     name = "option",
-    values = {"cpu": "foo"}
+    values = {"cpu": "foo"},
     #flag_values = {"@//command_line_option:output_groups": "foo"}
+    visibility = ["//visibility:public"],
 )
