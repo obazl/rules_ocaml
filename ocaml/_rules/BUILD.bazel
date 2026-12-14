@@ -10,11 +10,9 @@ alias(name = "stardoc", actual = ":ocaml_rules",
 bzl_library(
     name = "ocaml_rules",
     srcs = glob([
-        "ocam*.bzl", "ppx*.bzl",
+        "ocam*.bzl",
         "impl*.bzl",
-        "apis.bzl",
-        "selection_proxy.bzl"
-    ]), # "x*bzl"]),
+    ]) + ["selection_proxy.bzl"],
     visibility = ["//visibility:public"],
     deps = [ # bzl_library deps
         "@bazel_skylib//lib:collections",
@@ -24,31 +22,10 @@ bzl_library(
 
         "//ocaml/_actions:stardoc",
         "//ocaml/_config:stardoc",
-        "//ocaml/_functions:stardoc",
-        "//ocaml/_providers:stardoc",
 
         # "//build:providers.bzl",
         # "//ppx/_config:config",
         # "//providers:codeps",
         # "@obazl_rules_opam//opam/_providers:providers",
-    ],
-)
-
-bzl_library(
-    name = "ppx_rules",
-    srcs = glob(["ppx*.bzl", "impl*.bzl"]) + ["apis.bzl"],
-    visibility = ["//visibility:public"],
-    deps = [
-        "@bazel_skylib//lib:collections",
-        "@bazel_skylib//rules:common_settings",
-        "@bazel_skylib//lib:paths",
-        "@bazel_skylib//lib:structs",
-        # "@obazl_rules_opam//opam/_providers:providers",
-        "//ocaml/_actions:actions",
-        # "//ocaml/_config:config",
-        "//ocaml/_functions:functions",
-        "//build:providers.bzl",
-        # "//providers:codeps",
-        "//ppx/_config:config",
     ],
 )
