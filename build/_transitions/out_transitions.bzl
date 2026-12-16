@@ -555,7 +555,7 @@ ocaml_subsignature_deps_out_transition = transition(
 def _manifest_out_transition_impl(settings, attr):
     debug = False
     level = settings["@rules_ocaml//cfg/library/linkage:level"]
-    if level == 0:
+    if level == 0 and settings["@rules_ocaml//cfg/library/linkage:linkage"] != "none":
         level = 1
     return {"@rules_ocaml//cfg/library/linkage:level": level}
     # return {}
@@ -573,6 +573,7 @@ def _manifest_out_transition_impl(settings, attr):
 manifest_out_transition = transition(
     implementation = _manifest_out_transition_impl,
     inputs = [
+        "@rules_ocaml//cfg/library/linkage:linkage",
         "@rules_ocaml//cfg/library/linkage:level"
     ],
     outputs = [

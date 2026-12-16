@@ -1,0 +1,27 @@
+load(
+    ":manifest_out_transition_test.bzl",
+    "level_none_test",
+    "level_probe",
+    "level_static_test",
+    "manifest_holder",
+)
+
+level_probe(name = "probe")
+
+manifest_holder(
+    name = "holder",
+    manifest = [":probe"],
+)
+
+## with linkage none, manifest members keep the library's configuration
+level_none_test(
+    name = "level_none_test",
+    expected = 0,
+    target_under_test = ":holder",
+)
+
+level_static_test(
+    name = "level_static_test",
+    expected = 1,
+    target_under_test = ":holder",
+)
